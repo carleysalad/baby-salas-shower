@@ -1,5 +1,5 @@
 // ====== EDIT ME: paste your Google Apps Script Web App URL here ======
-const RSVP_ENDPOINT = "PASTE_WEB_APP_URL_HERE";
+const RSVP_ENDPOINT = "https://script.google.com/macros/s/AKfycbwNZp02hwqSxkgV-gN4rCVaDkuohIWlSrb6MLyDatqG4Bd4kFiobkSqqwdG65wqOI9Z8Q/exec";
 // ====================================================================
 
 const CONTACT_FALLBACK = "Carley or Manny directly";
