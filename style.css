@@ -92,7 +92,9 @@ body {
   .deadline-note { margin-top: .5rem; }
   .card-bow { top: -1rem; width: 140px; }
   /* Allowed to be a bit wider than the text column, but kept centered on it */
-  .cluster { font-size: 7.5px; width: min(27em, calc(100% + 2rem)); margin-left: 50%; translate: -50% 0; margin-block: .3rem .6rem; }
+  /* Centered with margins (not translate) so it never lands on a half pixel, which blurs in mobile Safari */
+  .cluster { font-size: 9px; width: auto; margin-inline: calc((100% - min(27em, 100% + 2rem)) / 2); margin-block: .3rem .6rem; }
+  .ci { --ink: 1.1px; }
   .caps.date { font-size: 1rem; letter-spacing: .06em; }
 }
 .footer .credit, .footer .credit a { font-size: .85rem; color: var(--muted); }
