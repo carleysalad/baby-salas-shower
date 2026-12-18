@@ -1,0 +1,155 @@
+/* Tomatoes by Billy Argel (free for personal use). Has no numerals, so dates/times stay in the serif. */
+@font-face { font-family: "Tomatoes"; src: url("fonts/tomatoes/Tomatoes-O8L8.ttf") format("truetype"); font-display: swap; }
+
+/* ===== Theme: edit these to retheme ===== */
+:root {
+  --crimson: #b3122f;
+  --crimson-dark: #8c0e25;
+  --crimson-soft: #fbeef0;
+  --white: #ffffff;
+  --ink: #3a1a20;
+  --muted: #6b4a50;
+  --line: #e9c9cf;
+
+  --font-display: "Tomatoes", "Segoe Script", cursive;
+  --font-script: "Tomatoes", "Segoe Script", cursive;
+  --font-serif: "Cormorant Garamond", Georgia, "Times New Roman", serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0; background: var(--white); color: var(--ink);
+  font-family: var(--font-serif); font-size: 1.2rem; line-height: 1.55;
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+
+.skip { position: absolute; left: -999px; top: 0; background: var(--crimson); color: #fff; padding: .75rem 1rem; z-index: 10; }
+.skip:focus { left: 0; }
+
+/* ===== Hero ===== */
+.hero {
+  --check: clamp(48px, 7vw, 96px);
+  position: relative; overflow: hidden;
+  background: repeating-conic-gradient(var(--crimson) 0 25%, var(--white) 0 50%) 0 0 / var(--check) var(--check);
+  min-height: 100svh; display: flex; align-items: center; justify-content: center;
+  padding: calc(var(--check) * .75) calc(var(--check) * .9) calc(var(--check) * .35); text-align: center;
+}
+/* White oval panel with a soft wavy double outline */
+.hero .tagline { font-size: clamp(1.8rem, 6vw, 2.6rem); line-height: 1.25; margin-bottom: .4rem; }
+.hero .script-name { font-size: clamp(2.1rem, 8vw, 3.3rem); line-height: 1.2; margin: 2rem 0 1.3rem; }
+.hero .honoring { margin: .5rem 0 .6rem; }
+.hero .time { margin-bottom: 1rem; }
+.hero-card { position: relative; width: 100%; max-width: 50rem; padding: 8.6rem 7.5rem 5.6rem; }
+.card-frame { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; overflow: visible; }
+.card-frame .cf-fill { fill: var(--white); }
+.card-frame .cf-line { fill: none; stroke: var(--crimson); stroke-width: 2.4; vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.card-frame .cf-line.thin { stroke-width: 1.4; }
+.card-bow { position: absolute; z-index: 3; left: 50%; top: -1.1rem; width: clamp(190px, 24vw, 250px); aspect-ratio: 200/120; transform: translateX(-50%);
+  fill: var(--crimson); stroke: none; overflow: visible;
+  filter: drop-shadow(0 0 2px var(--white)) drop-shadow(0 0 2px var(--white)) drop-shadow(0 1px 1px rgba(0,0,0,.15)); }
+.hero-inner { position: relative; z-index: 1; width: 100%; max-width: 30rem; margin: 0 auto; }
+.eyebrow { font-variant: small-caps; letter-spacing: .25em; color: var(--muted); margin: 0 0 .5rem; font-size: 1.1rem; }
+.tagline { font-family: var(--font-display); font-weight: 400; color: var(--crimson); margin: 0 0 1rem; font-size: clamp(2rem, 8vw, 3rem); line-height: 1.2; }
+.tagline span { font-size: .85em; }
+.welcome, .caps { font-family: var(--font-serif); text-transform: uppercase; letter-spacing: .12em; color: var(--crimson); margin: 0; font-size: 1.15rem; font-weight: 500; }
+.script-name { font-family: var(--font-script); color: var(--crimson); font-size: clamp(2.6rem, 11vw, 4.6rem); line-height: 1.05; margin: .1rem 0 .2rem; }
+.script-name.small { font-size: 2.1rem; margin: 0; }
+.honoring { margin: .7rem 0 .8rem; font-style: italic; color: var(--muted); }
+.date { margin-top: .4rem; }
+.time { margin: .2rem 0 1.2rem; color: var(--crimson); letter-spacing: .08em; font-weight: 500; }
+.deadline-note { margin: .8rem 0 0; font-size: 1rem; color: var(--muted); font-style: italic; }
+
+/* Illustrations: Freepik line art + traced pizza, recolored via currentColor (white mask paths follow --art-bg) */
+.ci, .divider svg { fill: currentColor; stroke: none; color: var(--crimson); --art-bg: var(--white); --ink: 1.4px; }
+.divider svg { --ink: 1px; }
+/* Thicken the line art: stroke the ink paths in the same colour; white mask paths stay unstroked */
+.art-sprite symbol path { stroke: currentColor; stroke-width: var(--ink, 1px); vector-effect: non-scaling-stroke; stroke-linejoin: round; stroke-linecap: round; }
+.art-sprite symbol path[style*="art-bg"] { stroke: none; }
+/* Icon ring around the centerpiece pizza */
+.cluster { position: relative; font-size: 15px; height: 13.4em; max-width: 27em; margin: .5rem auto 1rem; }
+.ci { position: absolute; height: auto; transform: translate(-50%, -50%) rotate(var(--r, 0deg)); }
+.ci-pizza    { left: 50%; top: 50%; width: 9.4em; aspect-ratio: 1059/818; --r: -4deg; }
+/* Mirrored pairs on an even oval around the pizza; each pair tilts toward the center */
+.ci-rattle   { left: 27%; top: 20%; width: 1.9em; aspect-ratio: 393/716; --r: -14deg; }
+.ci-tomatoes { left: 73%; top: 20%; width: 3.3em; aspect-ratio: 159/117; --r: 10deg; }
+.ci-duck     { left: 17%; top: 50%; width: 3.1em; aspect-ratio: 724/677; --r: -4deg; }
+.ci-glass    { left: 83%; top: 50%; width: 1.4em; aspect-ratio: 111/298; --r: 4deg; }
+.ci-cheese   { left: 27%; top: 80%; width: 2.8em; aspect-ratio: 116/125; --r: 12deg; }
+.ci-bottle   { left: 73%; top: 80%; width: 2.1em; aspect-ratio: 526/860; --r: -12deg; }
+@media (max-width: 600px) {
+  /* "Zoom out" on phones: every rem-based size shrinks ~12% */
+  html { font-size: 87.5%; }
+  /* Side padding leaves a strip of checkerboard visible beside the frame */
+  .hero { --check: 34px; padding: 56px 30px 30px; }
+  /* Tight vertical spacing so the frame stays close to round instead of a tall oval */
+  .hero-card { padding: 5.4rem 1.4rem 4.2rem; }
+  .card-frame { left: -3%; width: 106%; }
+  .hero .tagline { font-size: 1.28rem; margin-bottom: .2rem; }
+  .hero .honoring { font-size: 1.08rem; }
+  .hero .script-name { font-size: 1.95rem; margin: 1rem 0 .9rem; }
+  .hero .time { margin-bottom: .7rem; }
+  .deadline-note { margin-top: .5rem; }
+  .card-bow { top: -1rem; width: 140px; }
+  /* Allowed to be a bit wider than the text column, but kept centered on it */
+  .cluster { font-size: 7.5px; width: min(27em, calc(100% + 2rem)); margin-left: 50%; translate: -50% 0; margin-block: .3rem .6rem; }
+  .caps.date { font-size: 1rem; letter-spacing: .06em; }
+}
+.footer .credit, .footer .credit a { font-size: .85rem; color: var(--muted); }
+
+/* ===== Buttons & links ===== */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; min-height: 48px; min-width: 11rem;
+  padding: .6rem 2rem; background: var(--crimson); color: #fff; border: 2px solid var(--crimson);
+  font: 600 1.1rem var(--font-serif); letter-spacing: .15em; text-transform: uppercase; text-decoration: none;
+  border-radius: 999px; cursor: pointer; transition: background .2s;
+}
+.btn:hover { background: var(--crimson-dark); border-color: var(--crimson-dark); }
+.btn:disabled { opacity: .6; cursor: wait; }
+a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 3px solid var(--crimson); outline-offset: 3px;
+}
+.link { display: block; padding: .6rem 0; min-height: 44px; color: var(--crimson); font-weight: 600; text-underline-offset: 3px; }
+
+/* ===== Sections ===== */
+.section { max-width: 62rem; margin: 0 auto; padding: 3.5rem 1.25rem; }
+.section.narrow { max-width: 34rem; }
+.section-title { font-family: var(--font-script); font-weight: 400; color: var(--crimson); text-align: center; font-size: 2.6rem; margin: 0 0 1.5rem; }
+.lead { text-align: center; margin: -.5rem 0 2rem; color: var(--muted); }
+.cards { display: grid; gap: 1.1rem; grid-template-columns: 1fr; }
+@media (min-width: 700px) { .cards { grid-template-columns: 1fr 1fr; } }
+.card { border: 1.5px solid var(--line); border-radius: 14px; padding: 1.4rem 1.5rem; background: var(--white); }
+.card h3 { margin: 0 0 .4rem; font-family: var(--font-display); font-weight: 400; color: var(--crimson); font-size: 1.9rem; }
+.card p { margin: 0 0 .5rem; }
+.divider { display: flex; justify-content: center; gap: 1.5rem; padding: 0 1rem; }
+.divider { align-items: center; }
+.divider svg { height: 54px; width: auto; }
+.dv-tomatoes { aspect-ratio: 159/117; height: 44px !important; }
+.dv-pizza { aspect-ratio: 336/335; }
+.dv-glass { aspect-ratio: 111/298; height: 58px !important; }
+
+/* ===== Form ===== */
+.field { margin: 0 0 1.3rem; border: 0; padding: 0; }
+label, legend { display: block; font-weight: 600; margin-bottom: .35rem; padding: 0; }
+.req { color: var(--crimson); }
+.opt { font-weight: 400; color: var(--muted); font-size: .95em; }
+input[type="text"], select, textarea {
+  width: 100%; min-height: 48px; padding: .65rem .85rem; font: inherit; font-size: 1.1rem;
+  color: var(--ink); background: #fff; border: 1.5px solid var(--crimson); border-radius: 10px;
+}
+.choices { display: grid; gap: .6rem; }
+.choice { display: flex; align-items: center; gap: .75rem; min-height: 48px; padding: .5rem .9rem; border: 1.5px solid var(--line); border-radius: 10px; cursor: pointer; font-weight: 500; margin: 0; }
+.choice:has(input:checked) { border-color: var(--crimson); background: var(--crimson-soft); }
+.choice input { width: 22px; height: 22px; accent-color: var(--crimson); }
+.err { color: var(--crimson-dark); font-weight: 600; margin: .35rem 0 0; min-height: 0; }
+.err:empty { display: none; }
+.form-err { text-align: center; margin-top: 1rem; }
+#rsvp-form .btn { display: flex; margin: 1.5rem auto 0; }
+.hp { position: absolute; left: -9999px; width: 1px; height: 1px; overflow: hidden; }
+.thanks { text-align: center; border: 1.5px solid var(--crimson); border-radius: 14px; padding: 2rem 1.25rem; background: var(--crimson-soft); }
+.thanks p { margin: .3rem 0; }
+[hidden] { display: none !important; }
+
+.footer { text-align: center; padding: 2.5rem 1.25rem 3rem; border-top: 1px solid var(--line); color: var(--muted); }
+.footer p { margin: .2rem 0; }
+.fine { font-style: italic; }
